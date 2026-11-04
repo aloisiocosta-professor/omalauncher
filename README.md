@@ -1,5 +1,10 @@
 # Omalauncher
 
+This fork also develops **Omalauncher OS**, an independent Linux base compiled
+and boot-tested by GitHub Actions. See [os/README.md](os/README.md) for the
+QEMU ARM64 prototype and device-port requirements. Phone installation and a
+native graphical shell are not available yet.
+
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
 optional Arch Linux ARM system next to your phone apps. Omalauncher runs the
 system under proot, without root, and is its Wayland compositor: every Linux

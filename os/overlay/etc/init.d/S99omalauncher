@@ -1,0 +1,8 @@
+#!/bin/sh
+case "$1" in
+    start)
+        echo 'OMALAUNCHER_OS_BOOT_OK'
+        ;;
+    stop|restart|reload) ;;
+    *) exit 1 ;;
+esac

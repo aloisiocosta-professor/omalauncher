@@ -1,0 +1,68 @@
+name: Omalauncher OS
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['os/**', '.github/workflows/os.yml']
+  pull_request:
+    paths: ['os/**', '.github/workflows/os.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: os-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read pinned Buildroot revision
+        id: source
+        run: echo "ref=$(cat os/buildroot.ref)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: buildroot/buildroot
+          ref: ${{ steps.source.outputs.ref }}
+          path: buildroot
+          persist-credentials: false
+      - name: Install build and emulator dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bash bc bison flex cpio file rsync unzip wget python3 libncurses-dev libssl-dev qemu-system-arm
+      - uses: actions/cache@v4
+        with:
+          path: buildroot/dl
+          key: buildroot-downloads-${{ runner.os }}-${{ steps.source.outputs.ref }}
+      - name: Configure Linux base
+        run: bash os/configure.sh buildroot "$GITHUB_WORKSPACE/os-output"
+      - name: Build kernel and root filesystem
+        run: make -C buildroot O="$GITHUB_WORKSPACE/os-output" -j2
+      - name: Boot test in QEMU
+        run: python3 os/boot-test.py os-output/images | tee os-output/boot.log
+      - name: Package development image
+        run: |
+          mkdir -p os-artifacts
+          cp -L os-output/images/Image os-output/images/rootfs.ext4 os-artifacts/
+          cp os-output/boot.log os-artifacts/
+          cp os/README.md os-artifacts/README.md
+          cp os/buildroot.ref os-artifacts/
+          git rev-parse HEAD > os-artifacts/source-commit.txt
+          (cd os-artifacts && sha256sum Image rootfs.ext4 > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omalauncher-os-qemu-arm64-${{ github.sha }}
+          path: os-artifacts/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload build diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: os-build-diagnostics
+          path: |
+            os-output/.config
+            os-output/boot.log
