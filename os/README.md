@@ -33,6 +33,10 @@ Login: `root`. Exit QEMU with Ctrl-A, X. `-snapshot` discards guest disk writes.
 
 ## Replacing Android on an actual phone
 
+The current phone was identified as Motorola moto g15 (`lamu`). See the
+[hardware investigation](devices/lamu/README.md) for observed identity, source
+repositories, board connections and the remaining acquisition requirements.
+
 The QEMU files cannot be flashed to a phone. An installation target requires:
 
 1. Exact manufacturer, model, board codename, SoC and bootloader unlock support.
