@@ -1,5 +1,8 @@
 # Omalauncher OS
 
+See [WORKFLOW.md](WORKFLOW.md) for the staged plan, current evidence and criteria
+for hardware support, Android/Linux compatibility and installation readiness.
+
 Independent Linux operating-system development track. Buildroot builds a Linux
 kernel, BusyBox userspace and ext4 root filesystem, booted by QEMU without Android
 or proot. Buildroot is pinned to the commit in `buildroot.ref` (2026.08.1).
