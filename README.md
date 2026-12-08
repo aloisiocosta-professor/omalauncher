@@ -1,9 +1,6 @@
 # Omalauncher
 
-This fork also develops **Omalauncher OS**, an independent Linux base compiled
-and boot-tested by GitHub Actions. See [os/README.md](os/README.md) for the
-QEMU ARM64 prototype and device-port requirements. Phone installation and a
-native graphical shell are not available yet.
+This repository is a [fork of SimonSchubert/omalauncher](https://github.com/SimonSchubert/omalauncher). The Android launcher and the independent Omalauncher OS prototype are separate tracks. The [OS documentation](os/README.md) covers the ARM64 console boot checked in QEMU by GitHub Actions. That check does not produce a phone installation image or a native graphical shell.
 
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
 optional Arch Linux ARM system next to your phone apps. Omalauncher runs the
